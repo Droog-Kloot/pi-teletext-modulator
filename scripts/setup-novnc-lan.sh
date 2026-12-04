@@ -20,7 +20,7 @@ case "$action" in
       echo "Could not safely determine VNC service user" >&2; exit 1;
     }
     home="$(getent passwd "$user" | cut -d: -f6)"
-    [[ -d "$home" && "$home" != *[' '|\&\|]* ]] || {
+    [[ -d "$home" && "$home" =~ ^/[a-zA-Z0-9_./-]+$ ]] || {
       echo "Cannot safely determine home directory" >&2; exit 1;
     }
     command -v x11vnc >/dev/null || { echo "x11vnc not installed" >&2; exit 1; }
