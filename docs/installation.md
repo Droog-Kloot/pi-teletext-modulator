@@ -167,3 +167,30 @@ wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.8
 ```
 
 For diagnosis, run `wpctl status`, `pactl info`, and `systemctl --user status pipewire pipewire-pulse wireplumber`. The script does not automatically edit boot configuration or choose a possibly incorrect sound card.
+
+## Optional automatic Schatkamer video fullscreen
+
+On the PAL-composite prototype, the full Chromium Xvfb screen is already captured by the VBI-aware renderer. This **experimental**, optional Chromium extension detects a Schatkamer HTML5 video when it starts playing and expands the player to fill the existing 720x576 kiosk viewport. It does **not** make a separate hardware overlay and leaves the Teletext signal unchanged.
+
+Install after `scripts/setup-kiosk.sh`:
+
+```bash
+cd ~/pi-teletext-modulator
+git pull --ff-only origin main
+sudo bash scripts/setup-schatkamer-fullscreen.sh
+```
+
+Open noVNC, select a playable Schatkamer video and press Play. The analog output and noVNC mirror the same fullscreen video. Press **Esc** to restore the page; the extension also restores it on video end. It does not automatically start playing a video merely by navigating to a program page.
+
+The extension only runs on `schatkamer.beeldengeluid.nl`. Embedded players on other origins, deeply transformed video layouts or native controls may require follow-up adjustments. The website can change its player at any time. This implementation uses CSS fullscreen rather than the browser Fullscreen API, so it avoids requiring an additional user gesture, but may need adjustment to include custom controls.
+
+### Disable/remove
+
+```bash
+sudo systemctl stop chromium-kiosk.service
+sudo sed -i 's| --load-extension=/opt/pi-teletext-modulator/chromium-extension/schatkamer-fullscreen||' /etc/systemd/system/chromium-kiosk.service
+sudo systemctl daemon-reload
+sudo systemctl start chromium-kiosk.service
+```
+
+This disables the extension without affecting Teletext, PAL renderer or DAC+ audio.
