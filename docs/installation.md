@@ -194,3 +194,31 @@ sudo systemctl start chromium-kiosk.service
 ```
 
 This disables the extension without affecting Teletext, PAL renderer or DAC+ audio.
+
+## Optional noVNC access directly from the trusted LAN (no SSH tunnel)
+
+By default, noVNC listens on **127.0.0.1:6080** and requires an SSH tunnel. To access it at `http://modulator-pi5:6080/vnc.html` from other computers on the same trusted network:
+
+```bash
+cd ~/pi-teletext-modulator
+git pull --ff-only origin main
+sudo bash scripts/setup-novnc-lan.sh --enable
+```
+
+The script prompts for a dedicated VNC password on first setup, stores its x11vnc password file under the kiosk user's `~/.vnc` with restrictive permissions, and adds persistent systemd drop-ins. The noVNC web proxy binds to `0.0.0.0:6080`, but the underlying VNC server stays bound to `127.0.0.1:5900`. Use the VNC password in noVNC after clicking **Connect**.
+
+**Security:** this is plain **HTTP + classic VNC password authentication**, not HTTPS and not strong authentication. Classic VNC password authentication uses at most the first **8 characters** of the password. Traffic is not encrypted. Use only on a trusted LAN; do not forward these ports to the Internet, and do not use a reused account password. For less-trusted networks, retain the SSH tunnel or set up an HTTPS reverse proxy with stronger authentication.
+
+To restore SSH-tunnel-only access:
+
+```bash
+sudo bash scripts/setup-novnc-lan.sh --disable
+```
+
+To inspect configured listeners:
+
+```bash
+sudo bash scripts/setup-novnc-lan.sh --status
+```
+
+An installed Chromium kiosk and `chromium-vnc.service`/`chromium-novnc.service` are prerequisites. This option does not change PAL video, Teletext, the Chromium homepage, or audio settings.
