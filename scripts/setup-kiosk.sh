@@ -25,6 +25,13 @@ for name in virtual-display chromium-kiosk chromium-vnc chromium-novnc; do
   sed -e "s|__USER__|$user|g" -e "s|__HOME__|$home|g" "$source" > "$target"
   chmod 644 "$target"
 done
+# Preserve optional Schatkamer auto-fullscreen if separately installed.
+extension=/opt/pi-teletext-modulator/chromium-extension/schatkamer-fullscreen
+if [[ -f "$extension/manifest.json" ]] &&
+   ! grep -q -- '--load-extension=' /etc/systemd/system/chromium-kiosk.service; then
+  sed -i "s| --kiosk | --load-extension=$extension --kiosk |" \
+    /etc/systemd/system/chromium-kiosk.service
+fi
 systemctl daemon-reload
 systemctl enable --now virtual-display.service
 systemctl enable --now chromium-kiosk.service
