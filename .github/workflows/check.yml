@@ -21,3 +21,7 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Shell syntax check
         run: bash -n install.sh scripts/*.sh
+      - name: Schatkamer extension validation
+        run: |
+          python -m json.tool chromium-extension/schatkamer-fullscreen/manifest.json > /dev/null
+          node --check chromium-extension/schatkamer-fullscreen/fullscreen.js
