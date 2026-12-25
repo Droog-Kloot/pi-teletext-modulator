@@ -1,0 +1,16 @@
+{
+  "gpio": 12,
+  "pwm_chip": "/sys/class/pwm/pwmchip0",
+  "pwm_channel": 0,
+  "pwm_frequency_hz": 25000,
+  "poll_interval_seconds": 5,
+  "temperature_source": "/sys/class/thermal/thermal_zone0/temp",
+  "curve": [
+    { "temperature_c": 0, "fan_percent": 20 },
+    { "temperature_c": 40, "fan_percent": 20 },
+    { "temperature_c": 45, "fan_percent": 35 },
+    { "temperature_c": 50, "fan_percent": 55 },
+    { "temperature_c": 55, "fan_percent": 75 },
+    { "temperature_c": 60, "fan_percent": 100 }
+  ]
+}
