@@ -1,0 +1,17 @@
+[Unit]
+Description=Pi Teletext Modulator - automatic PWM fan controller
+After=local-fs.target
+ConditionPathExists=/sys/class/pwm/pwmchip0
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/pi-teletext-modulator
+ExecStart=/usr/bin/python3 -u /opt/pi-teletext-modulator/src/fan_controller.py --config /etc/pi-teletext-modulator/fan.json
+Restart=on-failure
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
