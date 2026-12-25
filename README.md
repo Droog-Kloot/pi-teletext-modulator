@@ -12,6 +12,7 @@ This repository is being reconstructed following the loss of the original Raspbe
 - PAL composite video connection on the Pi 5's **J7 / VID** pads (requires soldering and care)
 - TV or video modulator that accepts PAL composite
 - Optional official Raspberry Pi DAC+ HAT for stereo line-level RCA audio
+- Optional Noctua NF-A4x20 5V PWM fan for temperature-controlled cooling
 
 ## Software target
 
@@ -20,6 +21,7 @@ This repository is being reconstructed following the loss of the original Raspbe
 - `nutki/raspi5-teletext` encoder, invoked with `teletext -`
 - `src/tti_stream.py` streams 42-byte packets from a folder of TTI files
 - `src/teletext_web.py` serves a LAN-only TTI file manager with HTTP Basic authentication
+- Optional `src/fan_controller.py` controls a 4-wire 5 V PWM fan using the Pi 5 hardware PWM
 
 ## Upstream
 
@@ -37,7 +39,9 @@ cd pi-teletext-modulator
 bash install.sh --check
 ```
 
-See [docs/installation.md](docs/installation.md) for the experimental PAL overlay, audio setup and recovery notes.\n\nAfter configuring Chromium, the optional DAC+ audio integration can be installed with `sudo bash scripts/setup-audio.sh`. Choose the DAC+ WirePlumber sink using `wpctl status` and `wpctl set-default <SINK_ID>`.
+See [docs/installation.md](docs/installation.md) for the experimental PAL overlay, audio setup and recovery notes. After configuring Chromium, the optional DAC+ audio integration can be installed with `sudo bash scripts/setup-audio.sh`. Choose the DAC+ WirePlumber sink using `wpctl status` and `wpctl set-default <SINK_ID>`.
+
+The optional Noctua fan controller is documented in [docs/fan-control.md](docs/fan-control.md). Install it with `sudo bash scripts/setup-fan.sh`; it enables the GPIO12 hardware-PWM overlay and a separate `teletext-fan.service`. A reboot is required after installation.
 
 ## TTI streamer
 
@@ -60,6 +64,7 @@ The TTI manager has a password but uses **unencrypted HTTP**. Keep it on a trust
 - [x] Add opt-in Xvfb + Chromium kiosk + loopback-only noVNC service templates (hardware testing pending)
 - [x] Mix Xvfb's visible frames into the PAL active-video region without disturbing VBI (verified on project Pi)
 - [x] PipeWire + official Raspberry Pi DAC+ (verified on project Pi; automated setup not yet hardware-tested)
+- [x] Add optional configurable hardware-PWM fan controller (hardware testing pending)
 - [ ] One-command interactive installer, update and uninstall scripts
 - [ ] Hardware-tested v1.0 release
 
