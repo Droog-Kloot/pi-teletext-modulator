@@ -7,8 +7,8 @@ boot_config=/boot/firmware/config.txt
 config_dir=/etc/pi-teletext-modulator
 [[ -f "$repo/src/fan_controller.py" && -f "$repo/config/fan.json" && -f "$repo/services/teletext-fan.service" ]] || { echo "Run this script from the repository." >&2; exit 1; }
 [[ -f "$boot_config" ]] || { echo "Cannot find $boot_config" >&2; exit 1; }
-if grep -Eq '^[[:space:]]*dtoverlay=pwm([,[:space:]]|$)' "$boot_config"; then
-  if ! grep -Eq '^[[:space:]]*dtoverlay=pwm,pin=12,func=4([[:space:]]|$)' "$boot_config"; then
+if grep -Eq '^[[:space:]]*dtoverlay=pwm(-2chan)?([,[:space:]]|$)' "$boot_config"; then
+  if ! grep -Eq '^[[:space:]]*dtoverlay=pwm,pin=12,func=4([,[:space:]]|$)' "$boot_config"; then
     echo "A different PWM overlay is already configured in $boot_config." >&2
     exit 1
   fi
